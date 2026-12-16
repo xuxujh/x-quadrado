@@ -1,5 +1,5 @@
 .insights {
-  background: #fff;
+  background: var(--xq-surface);
   color: var(--xq-black);
 
   padding:
@@ -61,7 +61,7 @@
   &:hover {
     padding-inline: 1.5rem;
     background: var(--xq-black);
-    color: #fff;
+    color: var(--xq-paper);
 
     .category,
     .date,

@@ -10,7 +10,7 @@
   z-index: var(--xq-z-header);
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--xq-paper);
 }
 
 .headerInner {
@@ -58,7 +58,7 @@
   display: flex;
 
   background: var(--xq-black);
-  color: #fff;
+  color: var(--xq-paper);
 }
 
 .heroInner {
@@ -290,7 +290,7 @@
     2rem;
 
   background: var(--xq-black);
-  color: #fff;
+  color: var(--xq-paper);
 }
 
 .footerInner {

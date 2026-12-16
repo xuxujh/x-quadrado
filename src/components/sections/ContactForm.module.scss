@@ -280,7 +280,7 @@
     clamp(2rem, 4vw, 4rem);
 
   background: var(--xq-black);
-  color: #fff;
+  color: var(--xq-paper);
 
   > span {
     font-size: 0.6rem;
@@ -313,7 +313,7 @@
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 
-    color: #fff;
+    color: var(--xq-paper);
 
     cursor: pointer;
 

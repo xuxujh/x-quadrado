@@ -13,7 +13,7 @@ export default function Cta() {
             interessante?
           </h2>
 
-          <a href="mailto:contato@xquadrado.com.br">
+          <a href="mailto:contato@x-quadrado.com.br">
             Vamos conversar ↗
           </a>
         </div>

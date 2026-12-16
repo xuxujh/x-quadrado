@@ -6,8 +6,8 @@
     var(--xq-gutter)
     1.5rem;
 
-  background: #080808;
-  color: #fff;
+  background: var(--xq-black);
+  color: var(--xq-paper);
 
   display: flex;
   flex-direction: column;
@@ -96,7 +96,7 @@
 
   overflow: hidden;
 
-  background: #111;
+  background: var(--xq-gray-900);
 
   animation:
     xqHeroImage 1100ms var(--xq-ease-standard) 120ms both;

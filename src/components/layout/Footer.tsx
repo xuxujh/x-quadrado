@@ -54,8 +54,8 @@ export default function Footer() {
           <div className={styles.column}>
             <span>Contato</span>
 
-            <a href="mailto:xvezesx@gmail.com">
-              xvezesx@gmail.com
+            <a href="mailto:contato@x-quadrado.com.br">
+              contato@x-quadrado.com.br
             </a>
 
             <a

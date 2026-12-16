@@ -1,6 +1,6 @@
 .footer {
-  background: #090909;
-  color: #fff;
+  background: var(--xq-black);
+  color: var(--xq-paper);
 
   padding:
     clamp(5rem, 8vw, 8rem)

@@ -1,45 +1,40 @@
 /* =========================================================
    X-QUADRADO — DESIGN TOKENS
-   Fundação visual global
+   Manual de Marca v1.0
    ========================================================= */
 
 :root {
   /* ---------------------------------
-     Colors
+     Colors — Paleta Oficial
      --------------------------------- */
 
-  --xq-black: #090909;
-  --xq-white: #ffffff;
+  --xq-black: #1e1e1e;       /* Carvão */
+  --xq-paper: #fffefa;       /* Branco Quente */
+  --xq-white: #ffffff;       /* Branco */
+  --xq-paper-deep: #e8e7e3;  /* Cinza Suave */
 
-  --xq-paper: #f5f4f0;
-  --xq-paper-deep: #eceae4;
-
-  --xq-gray-100: #e3e1db;
-  --xq-gray-300: #bbb8b0;
-  --xq-gray-500: #7b7973;
-  --xq-gray-700: #41413e;
-  --xq-gray-900: #171716;
+  --xq-gray-100: #e8e7e3;    /* Cinza Suave */
+  --xq-gray-300: #c4c3be;
+  --xq-gray-500: #8b8a86;    /* Cinza Médio */
+  --xq-gray-700: #666561;    /* Texto secundário acessível sobre #FFFEFA (5.8:1) */
+  --xq-gray-900: #171717;
 
   --xq-bg: var(--xq-paper);
   --xq-surface: var(--xq-white);
   --xq-text: var(--xq-black);
-  --xq-text-muted: var(--xq-gray-500);
+  --xq-text-muted: var(--xq-gray-700);
   --xq-border-color: var(--xq-gray-100);
 
-  /* Cor de sinal será definida posteriormente */
   --xq-signal: var(--xq-black);
 
   /* ---------------------------------
-     Typography
+     Typography — Century Gothic Paneuropean
      --------------------------------- */
 
   --xq-font-primary:
+    "Century Gothic Paneuropean",
     "Century Gothic",
     "CenturyGothic",
-    "AppleGothic",
-    "Avenir Next",
-    Avenir,
-    Futura,
     Arial,
     sans-serif;
 
@@ -61,11 +56,11 @@
   --xq-font-small: 0.875rem;
   --xq-font-micro: 0.6875rem;
 
-  --xq-leading-display: 0.92;
-  --xq-leading-heading: 1.05;
-  --xq-leading-body: 1.65;
+  --xq-leading-display: 0.95;
+  --xq-leading-heading: 1.08;
+  --xq-leading-body: 1.5;
 
-  --xq-tracking-tight: -0.035em;
+  --xq-tracking-tight: -0.03em;
   --xq-tracking-normal: 0;
   --xq-tracking-wide: 0.08em;
   --xq-tracking-label: 0.14em;
@@ -87,11 +82,11 @@
   --xq-space-20: 10rem;
 
   /* ---------------------------------
-     Layout
+     Layout — Grid 12 colunas / Margens 24px-48px
      --------------------------------- */
 
   --xq-container-max: 100rem;
-  --xq-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --xq-gutter: clamp(1.5rem, 3vw, 3rem);
   --xq-section-space: clamp(6rem, 10vw, 10rem);
 
   --xq-grid-columns: 12;

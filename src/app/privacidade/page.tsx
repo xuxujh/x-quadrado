@@ -290,9 +290,9 @@ export default function PrivacyPage() {
 
                   <a
                     className={styles.email}
-                    href="mailto:contato@xquadrado.com.br?subject=Privacidade%20e%20dados%20pessoais"
+                    href="mailto:contato@x-quadrado.com.br?subject=Privacidade%20e%20dados%20pessoais"
                   >
-                    contato@xquadrado.com.br ↗
+                    contato@x-quadrado.com.br ↗
                   </a>
 
                   <p>
