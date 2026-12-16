@@ -18,7 +18,7 @@ const projects = [
     number: "03",
     title: "Automação de operação e processos",
     category: "Tecnologia / Automação",
-    image: "/brand/featured/projeto-automacao-operacao-processos-flat.png",
+    image: "/brand/featured/project-symbol-square.png",
   },
 ];
 
@@ -73,3 +73,4 @@ export default function Projects() {
     </section>
   );
 }
+

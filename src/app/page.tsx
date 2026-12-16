@@ -9,19 +9,41 @@ import Method from "@/components/sections/Method";
 import Insights from "@/components/sections/Insights";
 import ContactForm from "@/components/sections/ContactForm";
 
+import { HeroReveal, SectionReveal } from "@/components/MotionPrimitives";
+
 export default function Home() {
   return (
     <>
       <Header />
 
       <main>
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Method />
-        <Insights />
-        <ContactForm />
+        <HeroReveal>
+          <Hero />
+        </HeroReveal>
+
+        <SectionReveal>
+          <About />
+        </SectionReveal>
+
+        <SectionReveal>
+          <Services />
+        </SectionReveal>
+
+        <SectionReveal>
+          <Projects />
+        </SectionReveal>
+
+        <SectionReveal>
+          <Method />
+        </SectionReveal>
+
+        <SectionReveal>
+          <Insights />
+        </SectionReveal>
+
+        <SectionReveal>
+          <ContactForm />
+        </SectionReveal>
       </main>
 
       <Footer />

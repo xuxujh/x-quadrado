@@ -28,17 +28,42 @@ export default function Footer() {
           <div className={styles.column}>
             <span>Social</span>
 
-            <a href="https://www.instagram.com/xis.quadrado/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.instagram.com/xis.quadrado/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Instagram ↗
             </a>
-            <a href="#">LinkedIn ↗</a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61594136709809"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook ↗
+            </a>
+            <a
+              href="https://wa.me/5511954578101"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp ↗
+            </a>
           </div>
 
           <div className={styles.column}>
             <span>Contato</span>
 
-            <a href="mailto:contato@xquadrado.com.br">
-              contato@xquadrado.com.br
+            <a href="mailto:xvezesx@gmail.com">
+              xvezesx@gmail.com
+            </a>
+
+            <a
+              href="https://wa.me/5511954578101"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              (11) 95457-8101
             </a>
 
             <p className={styles.location}>

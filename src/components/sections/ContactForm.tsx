@@ -6,6 +6,8 @@ import styles from "./ContactForm.module.scss";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhGL0jD5gBGEzGUklfdgSgWSlap0xFwAP5RyaCOyPmHRrCuD1zlySVAAGJRH9Im6GP/exec";
+
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -21,35 +23,47 @@ export default function ContactForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
+    if (String(formData.get("website") || "").trim() !== "") {
+      form.reset();
+      setStatus("success");
+      return;
+    }
+
+    if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+      setErrorMessage("Endpoint do formulário não configurado.");
+      setStatus("error");
+      return;
+    }
+
     setStatus("submitting");
     setErrorMessage("");
 
     try {
-      const response = await fetch("/api/leads", {
+      const payload = {
+        nome: String(formData.get("nome") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        telefone: String(formData.get("telefone") || "").trim(),
+        empresa: String(formData.get("empresa") || "").trim(),
+        area: String(formData.get("area") || "").trim(),
+        mensagem: String(formData.get("mensagem") || "").trim(),
+        privacidade: formData.has("privacyAcknowledged"),
+        marketing: formData.has("marketingConsent"),
+      };
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify({
-          nome: formData.get("nome"),
-          email: formData.get("email"),
-          telefone: formData.get("telefone"),
-          empresa: formData.get("empresa"),
-          area: formData.get("area"),
-          mensagem: formData.get("mensagem"),
-          privacyAcknowledged: formData.has("privacyAcknowledged"),
-          marketingConsent: formData.has("marketingConsent"),
-          website: formData.get("website"),
-          startedAt: startedAt.current,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const result = (await response.json().catch(() => null)) as {
-        ok?: boolean;
+        status?: string;
         message?: string;
       } | null;
 
-      if (!response.ok || !result?.ok) {
+      if (!response.ok || result?.status !== "ok") {
         throw new Error(
           result?.message ||
             "Não foi possível enviar agora. Tente novamente em alguns minutos.",
@@ -189,31 +203,35 @@ export default function ContactForm() {
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="area">Área de interesse *</label>
+                  <label htmlFor="area">Área de interesse (opcional)</label>
 
-                  <select id="area" name="area" required defaultValue="">
-                    <option value="" disabled>
+                  <select id="area" name="area" defaultValue="">
+                    <option value="">
                       Selecione uma área
+                    </option>
+
+                    <option value="sistemas-integrados">
+                      Sistemas integrados & gestão
                     </option>
 
                     <option value="dados">
                       Dados & inteligência
                     </option>
 
-                    <option value="tecnologia">
-                      Tecnologia & sistemas
+                    <option value="automacao">
+                      Automação & processos
                     </option>
 
                     <option value="design">
                       Design & comunicação
                     </option>
 
-                    <option value="automacao">
-                      Automação & processos
+                    <option value="curso-marketing">
+                      Curso: Marketing Digital na Prática
                     </option>
 
-                    <option value="fotografia">
-                      Fotografia & produção visual
+                    <option value="simulacao-jogos">
+                      Simulação & matemática de jogos
                     </option>
 
                     <option value="outro">
@@ -224,16 +242,14 @@ export default function ContactForm() {
 
                 <div className={styles.field}>
                   <label htmlFor="mensagem">
-                    Conte um pouco sobre o projeto *
+                    Projeto, críticas ou sugestões (opcional)
                   </label>
 
                   <textarea
                     id="mensagem"
                     name="mensagem"
-                    rows={6}
-                    minLength={10}
+                    rows={5}
                     maxLength={3000}
-                    required
                   />
                 </div>
 
@@ -284,7 +300,7 @@ export default function ContactForm() {
                   </p>
 
                   <button type="submit" disabled={status === "submitting"}>
-                    {status === "submitting" ? "Enviando…" : "Enviar projeto ↗"}
+                    {status === "submitting" ? "Enviando…" : "Enviar contato ↗"}
                   </button>
                 </div>
               </form>
@@ -295,3 +311,4 @@ export default function ContactForm() {
     </section>
   );
 }
+

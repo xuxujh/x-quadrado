@@ -1,31 +1,6 @@
+import Link from "next/link";
+import { servicesData } from "@/data/services";
 import styles from "./Services.module.scss";
-
-const services = [
-  {
-    number: "01",
-    title: "Dados & inteligência",
-    description:
-      "Análise, dashboards, indicadores, modelagem e inteligência aplicada à tomada de decisão.",
-  },
-  {
-    number: "02",
-    title: "Tecnologia & sistemas",
-    description:
-      "Produtos digitais, sistemas, integrações e soluções construídas para simplificar operações.",
-  },
-  {
-    number: "03",
-    title: "Design & comunicação",
-    description:
-      "Identidade, experiência, direção visual e comunicação estruturadas para gerar clareza e valor.",
-  },
-  {
-    number: "04",
-    title: "Automação & processos",
-    description:
-      "Automação de fluxos, redução de tarefas repetitivas e integração entre pessoas, dados e ferramentas.",
-  },
-];
 
 export default function Services() {
   return (
@@ -42,16 +17,20 @@ export default function Services() {
         </div>
 
         <div className={styles.list}>
-          {services.map((service) => (
-            <article className={styles.item} key={service.number}>
+          {servicesData.map((service) => (
+            <Link
+              href={`/servicos/${service.slug}`}
+              className={styles.item}
+              key={service.number}
+            >
               <span className={styles.number}>{service.number}</span>
 
               <h3>{service.title}</h3>
 
-              <p>{service.description}</p>
+              <p>{service.shortDescription}</p>
 
               <span className={styles.arrow}>↗</span>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

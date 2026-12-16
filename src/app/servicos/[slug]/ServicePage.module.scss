@@ -1,0 +1,259 @@
+.page {
+  min-height: 100vh;
+  background: #f4f1ec;
+  color: #0a0a0a;
+  padding-top: 68px;
+}
+
+.hero {
+  background: #0a0a0a;
+  color: #f4f1ec;
+  padding: clamp(4rem, 9vw, 8.5rem) var(--xq-gutter) clamp(3.5rem, 7vw, 6.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.inner {
+  width: min(100%, var(--xq-container-max));
+  margin-inline: auto;
+}
+
+.backLink {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+  margin-bottom: 2.25rem;
+  transition: opacity 200ms ease;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.58;
+  margin-bottom: 1.4rem;
+}
+
+.hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.3rem, 5.2vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.subheadline {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
+  opacity: 0.82;
+}
+
+.section {
+  padding: clamp(3.5rem, 6.5vw, 6rem) var(--xq-gutter);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+}
+
+.sectionDark {
+  background: #0a0a0a;
+  color: #f4f1ec;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--xq-grid-gap);
+  align-items: start;
+}
+
+.sectionLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  padding-top: 0.35rem;
+}
+
+.introText {
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  max-width: 60ch;
+}
+
+.cardList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  padding-top: 1.25rem;
+  border-top: 1px solid currentColor;
+
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    opacity: 0.78;
+  }
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stepItem {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.stepNumber {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+  padding-top: 0.25rem;
+}
+
+.stepBody {
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+}
+
+.stackList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stackRow {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+
+  strong {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.65;
+  }
+
+  span {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.relatedLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.35rem;
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  transition: background 200ms ease, color 200ms ease;
+
+  &:hover {
+    background: #0a0a0a;
+    color: #f4f1ec;
+  }
+
+  span {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  strong {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+}
+
+.ctaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  h2 {
+    font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    font-weight: 400;
+  }
+
+  p {
+    max-width: 54ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.82;
+  }
+}
+
+.ctaButton {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.75rem;
+  background: #f4f1ec;
+  color: #0a0a0a;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 200ms ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 900px) {
+  .sectionGrid,
+  .stackRow {
+    grid-template-columns: 1fr;
+  }
+}

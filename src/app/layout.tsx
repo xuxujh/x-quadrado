@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.scss";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollProgress } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "X-Quadrado",
@@ -17,7 +19,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <ScrollProgress />
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }

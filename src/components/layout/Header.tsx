@@ -19,15 +19,16 @@ export default function Header() {
         </Link>
 
         <nav className={styles.nav} aria-label="Navegação principal">
-          <a href="#about">About</a>
-          <a href="#servicos">Serviços</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#insights">Insights</a>
+          <Link href="/">Home</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#servicos">Serviços</Link>
+          <Link href="/#projetos">Projetos</Link>
+          <Link href="/#insights">Insights</Link>
         </nav>
 
-        <a href="#contato" className={styles.contact}>
+        <Link href="/#contato" className={styles.contact}>
           Contato ↗
-        </a>
+        </Link>
       </div>
     </header>
   );
